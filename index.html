@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ruta y tiempo</title><meta name="theme-color" content="#1f4fd1"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-192.png"><link rel="icon" href="icono-192.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<title>Ruta y tiempo</title><meta name="theme-color" content="#000000"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-192.png"><link rel="icon" href="icono-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <style>/* required styles */
 
 .leaflet-pane,
@@ -664,13 +664,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
 		}
 	}
 
-:root{color-scheme:light;--bg:#eef1f5;--sup:#fff;--hun:#e4e8ee;--tx:#141a24;--mut:#566072;--lin:#d5dbe4;--ac:#1f4fd1;--acs:#dfe7fb;--acx:#fff;
---cara:#c8371b;--lado:#b87a00;--cola:#1f7d4a;--flojo:#7b8798;--tit:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--txt:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1218;--sup:#161b24;--hun:#1f2633;--tx:#e7ebf1;--mut:#9da7b8;--lin:#2b3445;--ac:#7f9fff;--acs:#1d2a4d;--acx:#0a0f1d;--cara:#ff7a5c;--lado:#f0b83a;--cola:#58c98a;--flojo:#8f9bad}}
+:root{color-scheme:dark;--bg:#000;--sup:#141618;--hun:#24272b;--tx:#f3f5f7;--mut:#9aa1aa;--lin:#2d3136;--ac:#e11d33;--acs:#2a0a0f;--acx:#fff;--roj:#ff5565;--plata:linear-gradient(180deg,#eceff2,#b3b9c2);
+--cara:#ff5565;--lado:#efb443;--cola:#5cc48a;--flojo:#9aa1aa;--tit:"Archivo",system-ui,sans-serif;--txt:"Archivo",system-ui,sans-serif}
+html{background:#000}::selection{background:var(--ac);color:#fff}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 button{touch-action:manipulation}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 var(--txt);overflow-x:clip}
 h1,h2,h3{font-family:var(--tit);line-height:1.1;margin:0;text-wrap:balance}h1{font-size:26px}h2{font-size:22px}
-button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #c9ced6;outline-offset:2px}
 .bt{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--lin);background:var(--sup);font-weight:600}.bt.p{background:var(--ac);border-color:var(--ac);color:var(--acx)}.bt.mal{color:var(--cara)}
 header .bt{padding-inline:11px}header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:var(--sup);border-bottom:1px solid var(--lin);padding-top:max(10px,env(safe-area-inset-top))}
 header select{flex:1 1 120px;min-height:44px;border-radius:10px;border:1px solid var(--lin);background:var(--bg);padding:6px 10px;font-weight:600}
@@ -684,7 +684,7 @@ header select{flex:1 1 120px;min-height:44px;border-radius:10px;border:1px solid
 @media(min-width:960px){html,body{height:100%}body{display:flex;flex-direction:column}.app{flex:1;min-height:0;grid-template-columns:minmax(0,1.15fr) minmax(400px,.85fr)}.mapa{height:auto}.panel{overflow-y:auto}}
 .dato{display:flex;gap:4px 18px;flex-wrap:wrap;color:var(--mut)}.dato b{color:var(--tx);font-variant-numeric:tabular-nums}
 .dias{display:flex;gap:6px;overflow-x:auto;padding:3px}.dias button{flex:none;min-height:44px;padding:6px 13px;border-radius:10px;border:1px solid var(--lin);background:var(--sup);font-weight:600}
-[aria-pressed=true]{background:var(--ac)!important;border-color:var(--ac)!important;color:var(--acx)!important}
+[aria-pressed=true]{background:var(--plata)!important;border-color:transparent!important;color:#000!important}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-block:-8px}.tabs button{min-height:46px;border:1px solid var(--lin);background:var(--sup);border-radius:10px;font-weight:600;padding:0}
 .nota{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}.nota>b{font:700 60px/1 var(--tit);font-variant-numeric:tabular-nums}
 .n3{color:var(--cola)}.n2{color:var(--lado)}.n1{color:var(--cara)}
@@ -707,6 +707,10 @@ dialog{border:0;border-radius:16px;background:var(--bg);color:var(--tx);width:mi
 .leaflet-control-attribution{font-size:11px}.flv svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 3px rgb(0 0 0/.45))}
 @media(max-width:420px){td:nth-child(5),th:nth-child(5){display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+h1,h2,h3{font-weight:750;letter-spacing:-.02em}h1,h2,.nota>b,.llega b,.brisa b{font-stretch:125%}h1{font-size:22px}h2{font-size:19px}.nota>b{font-size:50px}.llega b{font-size:34px;letter-spacing:-.03em}.brisa b{font-size:20px}.rk b{font-size:23px}
+.bt,.dias button,.tabs button,.dos2 button{background:var(--hun);border-color:transparent}.bt.p{color:#fff}header{background:#000}header select,.ctrl input,.cam input,.cam select{border-color:#565d66;background:var(--sup)}.linea .bt{background:none;color:var(--roj)}.pie,.brisa{background:#000}#aviso{background:var(--hun);color:var(--tx)}dialog{background:#0c0d0e}
+.leaflet-bar a,.leaflet-control-layers{background:#141618!important;color:#f3f5f7!important;border-color:#2d3136!important}.leaflet-control-attribution{background:rgb(0 0 0/.75)!important;color:#c9ced6}.leaflet-control-attribution a{color:#fff}
 </style></head><body>
 <header><select id="ruta" aria-label="Ruta"></select><button class="bt p" id="bSubir">Subir ruta</button><button class="bt" id="bAj">Ajustes</button><input type="file" id="fGpx" accept=".gpx,.json,application/json,application/gpx+xml,application/xml,text/xml" multiple hidden></header>
 <div class="app"><div class="mapa"><div id="mapa"></div><div class="brisa" id="brisa" hidden></div><div class="pie" id="pie" hidden><div class="ley" id="ley"></div><div class="linea"><button class="bt" id="play" aria-label="Ver el viento durante la ruta">▶</button><input type="range" id="min" min="0" max="100" step="1" value="0" aria-label="Momento de la ruta"><span id="minT"></span></div></div></div><main class="panel" id="panel"></main></div>
@@ -1149,9 +1153,22 @@ document.addEventListener("input", e => { if (e.target.id === "min") { para(); v
 $("#panel").addEventListener("pointermove", e => { const s = e.target.closest?.("svg.perf"); if (!s || !E.an) return; const b = s.getBoundingClientRect(), k = N.lim((e.clientX - b.left) / b.width, 0, 1) * E.an.km, t = E.an.tramos.find(x => k <= x.km1) || E.an.tramos.at(-1), l = $("#pc"); l.setAttribute("x1", k / E.an.km * 600); l.setAttribute("x2", k / E.an.km * 600); l.setAttribute("visibility", "visible"); marca(k); $("#perfTxt").textContent = `Km ${num(k, 1)}, ${hora(t.t)}: ${Math.round(t.ele)} m, ${Math.round(t.temp)} °C, viento ${NOM[t.tipo].toLowerCase()} a ${Math.round(t.viento)} km/h`; });
 addEventListener("dragover", e => e.preventDefault()); addEventListener("drop", e => { e.preventDefault(); subir([...e.dataTransfer.files]); });
 new ResizeObserver(() => mapa.invalidateSize()).observe($("#mapa"));
+// Deporte no puede leer el tiempo por su cuenta: abre esta web con #pide y vuelve con la previsión en el enlace.
+const VUELTA = "https://claude.ai/artifact/3XQPQcY6oRb84AJpx76314";
+async function tiempoParaDeporte(q) {
+  const la = +q.get("la"), lo = +q.get("lo"), s = (q.get("s") || "").slice(0, 40), p = $("#panel"); if (!(Math.abs(la) <= 90 && Math.abs(lo) <= 180)) return;
+  p.innerHTML = '<div class="vacio"><h1>Buscando la previsión…</h1><p class="sub" style="margin-top:8px">Vuelves a Deporte en un momento.</p></div>';
+  try {
+    let pts; try { pts = N.deOpenMeteo(await pide(`https://api.open-meteo.com/v1/forecast?latitude=${la},${la}&longitude=${lo},${lo}&hourly=temperature_2m,precipitation,precipitation_probability,wind_speed_10m,wind_direction_10m,wind_gusts_10m&timeformat=unixtime&timezone=UTC&forecast_days=5`), [[la, lo], [la, lo]]); } catch { pts = [N.deMetNo(await pide(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${la}&lon=${lo}`), [la, lo])]; }
+    const h = [], t0 = new Date(); t0.setMinutes(0, 0, 0); for (let k = 0; k < 96; k++) { const d = new Date(+t0 + k * H), hh = d.getHours(); if (hh < 7 || hh > 21) continue; const w = N.tiempoEn(pts[0], +d); if (!w) continue; h.push([`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, hh, Math.round(w.temp * 10) / 10, Math.round(w.viento), Math.round((w.lluvia || 0) * 10) / 10, Math.round(w.prob || 0)]); }
+    if (!h.length) throw 0; const u = new TextEncoder().encode(JSON.stringify({ s, h }));
+    location.replace(VUELTA + "#tiempo=" + btoa(String.fromCharCode(...u)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""));
+  } catch { p.innerHTML = `<div class="vacio"><h1>No se ha podido traer la previsión</h1><p class="sub" style="margin:8px 0 16px">Prueba otra vez en unos minutos.</p><a class="bt p" style="display:inline-block;text-decoration:none" href="${VUELTA}#ropa">Volver a Deporte</a></div>`; }
+}
 // Rutas que manda Deporte en el enlace: #r=puntos&n=nombre&t=bici&i=id. Lo que va tras # no sale del navegador.
 function delEnlace() {
-  const q = new URLSearchParams(location.hash.slice(1)), r = q.get("r"); if (!r && !q.has("g")) return; history.replaceState(null, "", location.pathname);
+  const q = new URLSearchParams(location.hash.slice(1)), r = q.get("r"); if (!r && !q.has("g") && !q.has("pide")) return; history.replaceState(null, "", location.pathname);
+  if (q.has("pide")) return tiempoParaDeporte(q);
   try { // ropa: manda lo contestado en Deporte
     const f = parseFloat(q.get("f")), g = q.get("g"); if (f >= 0 && f <= 5) D.frio = f;
     if (g && g.length < 20000) { const l = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(g.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)))); if (Array.isArray(l)) { D.reg = l.filter(x => x && x.lleva && typeof x.lleva === "object" && isFinite(x.sens) && typeof x.res === "string" && Array.isArray(x.zonas)); D.dep = 1; } }
