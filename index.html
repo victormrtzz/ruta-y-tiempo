@@ -1087,7 +1087,7 @@ function pinta() {
     <section data-t="viento"><h2>Por tramos</h2><table><thead><tr><th>Km</th><th>Hora</th><th>Temp. (sens.)</th><th>Viento km/h</th><th>Lluvia</th></tr></thead><tbody>${fil.join("")}</tbody></table></section>
     <section data-t="rutas"><div id="rank"></div></section>
     <section data-t="comida"><h2>Comer y beber</h2>${(x => `<dl class="ropa" style="margin-top:8px"><dt>Antes</dt><dd>${x.antes}</dd><dt>Durante</dt><dd>${x.durante}</dd><dt>Agua</dt><dd>${x.agua}</dd><dt>Después</dt><dd>${x.despues}</dd></dl>`)(N.comida(a.durMin, 5))}</section>
-    <section data-t="resumen"><h2>¿Ya has vuelto? ¿Qué tal de ropa?</h2><p class="sub" style="margin:4px 0 10px">Con tu respuesta ajusto los próximos consejos.</p><div class="fila">${[["mucho", "Mucho frío"], ["algo", "Algo de frío"], ["bien", "Bien"], ["calor", "Calor"]].map(x => `<button class="bt" data-frio="${x[0]}" ${E.ropaHecha ? "disabled" : ""}>${x[1]}</button>`).join("")}</div></section>
+    ${D.dep ? "" : `<section data-t="resumen"><h2>¿Ya has vuelto? ¿Qué tal de ropa?</h2><p class="sub" style="margin:4px 0 10px">Con tu respuesta ajusto los próximos consejos.</p><div class="fila">${[["mucho", "Mucho frío"], ["algo", "Algo de frío"], ["bien", "Bien"], ["calor", "Calor"]].map(x => `<button class="bt" data-frio="${x[0]}" ${E.ropaHecha ? "disabled" : ""}>${x[1]}</button>`).join("")}</div></section>`}
     <p class="sub">Previsión de ${esc(g.f)}, de las ${hora(g.a)}${g.viejo ? ` del ${new Date(g.a).toLocaleDateString("es-ES")}. No he podido actualizarla` : ""}. El sol sale a las ${hora(a.orto)} y se pone a las ${hora(a.ocaso)}. <button class="bt" data-a="recargar" style="margin-left:6px">Actualizar</button></p>`;
   P.querySelectorAll("[data-t]").forEach(x => x.hidden = x.dataset.t !== E.v); pintaRanking();
 }
@@ -1151,7 +1151,13 @@ addEventListener("dragover", e => e.preventDefault()); addEventListener("drop", 
 new ResizeObserver(() => mapa.invalidateSize()).observe($("#mapa"));
 // Rutas que manda Deporte en el enlace: #r=puntos&n=nombre&t=bici&i=id. Lo que va tras # no sale del navegador.
 function delEnlace() {
-  const q = new URLSearchParams(location.hash.slice(1)), r = q.get("r"); if (!r) return; history.replaceState(null, "", location.pathname);
+  const q = new URLSearchParams(location.hash.slice(1)), r = q.get("r"); if (!r && !q.has("g")) return; history.replaceState(null, "", location.pathname);
+  try { // ropa: manda lo contestado en Deporte
+    const f = parseFloat(q.get("f")), g = q.get("g"); if (f >= 0 && f <= 5) D.frio = f;
+    if (g && g.length < 20000) { const l = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(g.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)))); if (Array.isArray(l)) { D.reg = l.filter(x => x && x.lleva && typeof x.lleva === "object" && isFinite(x.sens) && typeof x.res === "string" && Array.isArray(x.zonas)); D.dep = 1; } }
+    guardar();
+  } catch {}
+  if (!r) return cargar();
   try {
     if (r.length > 200000) throw 0;
     const b = atob(r.replace(/-/g, "+").replace(/_/g, "/")), v = []; let x = 0, m = 1;
