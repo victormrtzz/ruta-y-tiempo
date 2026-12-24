@@ -1156,13 +1156,14 @@ new ResizeObserver(() => mapa.invalidateSize()).observe($("#mapa"));
 // Deporte no puede leer el tiempo por su cuenta: abre esta web con #pide y vuelve con la previsión en el enlace.
 const VUELTA = "https://claude.ai/artifact/3XQPQcY6oRb84AJpx76314";
 async function tiempoParaDeporte(q) {
-  const la = +q.get("la"), lo = +q.get("lo"), s = (q.get("s") || "").slice(0, 40), p = $("#panel"); if (!(Math.abs(la) <= 90 && Math.abs(lo) <= 180)) return;
+  const la = +q.get("la"), lo = +q.get("lo"), p = $("#panel"); if (!(Math.abs(la) <= 90 && Math.abs(lo) <= 180)) return;
   p.innerHTML = '<div class="vacio"><h1>Buscando la previsión…</h1><p class="sub" style="margin-top:8px">Vuelves a Deporte en un momento.</p></div>';
   try {
     let pts; try { pts = N.deOpenMeteo(await pide(`https://api.open-meteo.com/v1/forecast?latitude=${la},${la}&longitude=${lo},${lo}&hourly=temperature_2m,precipitation,precipitation_probability,wind_speed_10m,wind_direction_10m,wind_gusts_10m&timeformat=unixtime&timezone=UTC&forecast_days=5`), [[la, lo], [la, lo]]); } catch { pts = [N.deMetNo(await pide(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${la}&lon=${lo}`), [la, lo])]; }
-    const h = [], t0 = new Date(); t0.setMinutes(0, 0, 0); for (let k = 0; k < 96; k++) { const d = new Date(+t0 + k * H), hh = d.getHours(); if (hh < 7 || hh > 21) continue; const w = N.tiempoEn(pts[0], +d); if (!w) continue; h.push([`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, hh, Math.round(w.temp * 10) / 10, Math.round(w.viento), Math.round((w.lluvia || 0) * 10) / 10, Math.round(w.prob || 0)]); }
-    if (!h.length) throw 0; const u = new TextEncoder().encode(JSON.stringify({ s, h }));
-    location.replace(VUELTA + "#tiempo=" + btoa(String.fromCharCode(...u)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""));
+    // claude.ai solo deja pasar letras, cifras y guiones: 4 días, de 8 a 20 h cada 2 h, 5 caracteres por hueco (temperatura, viento, lluvia)
+    const d0 = new Date(), z = n => String(n).padStart(2, "0"), c36 = (n, k) => Math.max(0, Math.round(n)).toString(36).padStart(k, "0"); let t = "", hay = 0;
+    for (let d = 0; d < 4; d++) for (let h = 8; h <= 20; h += 2) { const w = N.tiempoEn(pts[0], +new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + d, h)); if (w) hay++; t += w ? c36(w.temp + 40, 2) + c36(Math.min(200, w.viento), 2) + c36(w.prob != null ? w.prob / 10 : w.lluvia >= .1 ? 7 : 0, 1) : "zzzzz"; }
+    if (!hay) throw 0; location.replace(`${VUELTA}#tiempo-${d0.getFullYear()}${z(d0.getMonth() + 1)}${z(d0.getDate())}-${t}`);
   } catch { p.innerHTML = `<div class="vacio"><h1>No se ha podido traer la previsión</h1><p class="sub" style="margin:8px 0 16px">Prueba otra vez en unos minutos.</p><a class="bt p" style="display:inline-block;text-decoration:none" href="${VUELTA}#ropa">Volver a Deporte</a></div>`; }
 }
 // Rutas que manda Deporte en el enlace: #r=puntos&n=nombre&t=bici&i=id. Lo que va tras # no sale del navegador.
