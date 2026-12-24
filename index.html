@@ -1160,10 +1160,10 @@ async function tiempoParaDeporte(q) {
   p.innerHTML = '<div class="vacio"><h1>Buscando la previsión…</h1><p class="sub" style="margin-top:8px">Vuelves a Deporte en un momento.</p></div>';
   try {
     let pts; try { pts = N.deOpenMeteo(await pide(`https://api.open-meteo.com/v1/forecast?latitude=${la},${la}&longitude=${lo},${lo}&hourly=temperature_2m,precipitation,precipitation_probability,wind_speed_10m,wind_direction_10m,wind_gusts_10m&timeformat=unixtime&timezone=UTC&forecast_days=5`), [[la, lo], [la, lo]]); } catch { pts = [N.deMetNo(await pide(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${la}&lon=${lo}`), [la, lo])]; }
-    // claude.ai solo deja pasar letras, cifras y guiones: 4 días, de 8 a 20 h cada 2 h, 5 caracteres por hueco (temperatura, viento, lluvia)
-    const d0 = new Date(), z = n => String(n).padStart(2, "0"), c36 = (n, k) => Math.max(0, Math.round(n)).toString(36).padStart(k, "0"); let t = "", hay = 0;
-    for (let d = 0; d < 4; d++) for (let h = 8; h <= 20; h += 2) { const w = N.tiempoEn(pts[0], +new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + d, h)); if (w) hay++; t += w ? c36(w.temp + 40, 2) + c36(Math.min(200, w.viento), 2) + c36(w.prob != null ? w.prob / 10 : w.lluvia >= .1 ? 7 : 0, 1) : "zzzzz"; }
-    if (!hay) throw 0; location.replace(`${VUELTA}#tiempo-${d0.getFullYear()}${z(d0.getMonth() + 1)}${z(d0.getDate())}-${t}`);
+    // claude.ai solo deja pasar letras, cifras y guiones: 4 días, de 8 a 20 h cada 2 h, 4 caracteres por hueco (temperatura, viento y lluvia juntos). Tope de claude.ai: 128
+    const d0 = new Date(), z = n => String(n).padStart(2, "0"), e = (n, a) => Math.min(a, Math.max(0, Math.round(n))); let t = "", hay = 0;
+    for (let d = 0; d < 4; d++) for (let h = 8; h <= 20; h += 2) { const w = N.tiempoEn(pts[0], +new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + d, h)); if (w) hay++; t += w ? ((e(w.temp + 40, 100) * 201 + e(w.viento, 200)) * 11 + e(w.prob != null ? w.prob / 10 : w.lluvia >= .1 ? 7 : 0, 10)).toString(36).padStart(4, "0") : "zzzz"; }
+    if (!hay) throw 0; location.replace(`${VUELTA}#tiempo-${z(d0.getFullYear() % 100)}${z(d0.getMonth() + 1)}${z(d0.getDate())}-${t}`);
   } catch { p.innerHTML = `<div class="vacio"><h1>No se ha podido traer la previsión</h1><p class="sub" style="margin:8px 0 16px">Prueba otra vez en unos minutos.</p><a class="bt p" style="display:inline-block;text-decoration:none" href="${VUELTA}#ropa">Volver a Deporte</a></div>`; }
 }
 // Rutas que manda Deporte en el enlace: #r=puntos&n=nombre&t=bici&i=id. Lo que va tras # no sale del navegador.
