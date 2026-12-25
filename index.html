@@ -679,7 +679,7 @@ header select{flex:1 1 120px;min-height:44px;border-radius:10px;border:1px solid
 .pie{position:absolute;left:8px;right:8px;bottom:22px;z-index:500;background:var(--sup);border-radius:12px;padding:6px 10px;max-width:520px}.ley{font-size:13px;display:flex;gap:2px 12px;flex-wrap:wrap}.linea{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}.linea .bt{padding:0;min-height:44px;border:0;background:none;font-size:20px;color:var(--ac)}.linea input{width:100%;height:44px;margin:0;accent-color:var(--ac)}
 .brisa{position:absolute;left:8px;top:8px;z-index:500;background:var(--sup);border:0;border-radius:12px;padding:8px 12px;display:flex;gap:10px;align-items:center;line-height:1.2;font-size:14px}.brisa b{font:700 24px/1 var(--tit)}.brisa svg{width:34px;height:34px;transition:transform .4s}.brisa .bt{min-height:44px;margin:-4px -6px -4px 0;padding:0 10px;font-size:14px}
 .ventoso .leaflet-tile-pane{filter:brightness(.5) saturate(.55) contrast(1.05)}
-.ley i{display:inline-block;width:14px;height:5px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.ley b{flex-basis:100%;font-weight:600}.ley i{display:inline-block;width:14px;height:5px;border-radius:3px;margin-right:5px;vertical-align:middle}
 .panel{padding:16px;display:flex;flex-direction:column;gap:22px;padding-bottom:max(40px,env(safe-area-inset-bottom))}
 @media(min-width:960px){html,body{height:100%}body{display:flex;flex-direction:column}.app{flex:1;min-height:0;grid-template-columns:minmax(0,1.15fr) minmax(400px,.85fr)}.mapa{height:auto}.panel{overflow-y:auto}}
 .dato{display:flex;gap:4px 18px;flex-wrap:wrap;color:var(--mut)}.dato b{color:var(--tx);font-variant-numeric:tabular-nums}
@@ -1060,7 +1060,10 @@ function dibuja() {
     const k = 6, paso = a.tramos.length / k; for (let i = 0; i < k; i++) { const t = a.tramos[Math.floor((i + .5) * paso)]; if (calma(t.viento, t.racha)) continue; const z = Math.round(N.lim(34 + t.viento * .7, 36, 62));
       L.marker([t.lat, t.lon], { interactive: false, icon: L.divIcon({ className: "flv", iconSize: [z, z], html: `<svg viewBox="0 0 40 40" style="transform:rotate(${Math.round(t.dir + 180)}deg)"><path d="M20 3 33 19H25.5V36H14.5V19H7Z" fill="${VIVO[t.tipo]}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>` }) }).addTo(gr); } }
   L.circleMarker([p[0][0], p[0][1]], { radius: 8, color: "#fff", weight: 3, fillColor: "#141a24", fillOpacity: 1 }).bindTooltip("Salida").addTo(gr);
-  para(); vientoMapa(); $("#ley").innerHTML = Object.keys(NOM).map(k => `<span><i style="background:${VIVO[k]}"></i>${NOM[k]}</span>`).join("");
+  para(); vientoMapa(); { // la leyenda dice qué significa cada color y cuántos km hay de cada uno
+    const kk = {}; for (const t of a.tramos) kk[t.tipo] = (kk[t.tipo] || 0) + t.km1 - t.km0; const TX = { cara: "Te frena, de cara", lado: "De lado", cola: "Te empuja, a favor", flojo: "Casi sin viento" }, hay = Object.keys(TX).filter(k => kk[k]);
+    $("#ley").innerHTML = hay.length === 1 && hay[0] === "flojo" ? `<b>Tu ruta sale en gris: casi no hay viento.</b><span>Con viento saldría en <i style="background:${VIVO.cara}"></i>rojo donde te frena, <i style="background:${VIVO.lado}"></i>naranja si va de lado y <i style="background:${VIVO.cola}"></i>verde donde te empuja.</span>` : `<b>El color de tu ruta es el viento:</b>` + hay.map(k => `<span><i style="background:${VIVO[k]}"></i>${TX[k]}, ${kk[k] < 1 ? "menos de 1" : Math.round(kk[k])} km</span>`).join("");
+  }
 }
 function marca(km) { const p = puntos(ruta()), q = N.puntoEn(p, N.acumulada(p), km * 1000); if (!cursor) cursor = L.circleMarker(q.slice(0, 2), { radius: 7, color: "#fff", weight: 3, fillColor: "#1f4fd1", fillOpacity: 1 }).addTo(gr); else cursor.setLatLng(q.slice(0, 2)); }
 
